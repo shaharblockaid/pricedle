@@ -1,0 +1,20 @@
+name: daily-puzzle
+on:
+  schedule:
+    - cron: "30 5 * * *" # 07:30 Israel winter / 08:30 summer; both chains publish by ~07:15
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Jerusalem
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 build_puzzle.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add puzzle.json puzzle.js used.json
+          git diff --cached --quiet || (git commit -m "puzzle $(date +%F)" && git push)

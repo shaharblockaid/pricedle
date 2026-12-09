@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פרייסדל – נחשו את המחיר</title>
+<style>
+  :root { --ink: #1c1c28; --muted: #6b7280; --line: #e5e7eb; --red: #e11d2e; --green: #16a34a; --amber: #f59e0b; --blue: #3b5bdb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink);
+         background: radial-gradient(1200px 500px at 50% -10%, #e8edff 0%, #f6f7fb 55%, #f6f7fb 100%); }
+  main { max-width: 440px; margin: 0 auto; padding: 20px 16px 40px; }
+  header { text-align: center; margin-bottom: 18px; }
+  h1 { margin: 0; font-size: 34px; letter-spacing: -.5px; font-weight: 800; }
+  h1 span { color: var(--red); }
+  .tag { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .num { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--blue); background: #e7ecff; padding: 3px 10px; border-radius: 99px; }
+
+  .card { background: #fff; border-radius: 20px; box-shadow: 0 8px 30px rgba(30, 41, 90, .08); padding: 18px; margin-bottom: 14px; }
+  .product { text-align: center; }
+  .pic { height: 170px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; border-radius: 14px; background: #fafafa; }
+  .pic img { max-height: 150px; max-width: 85%; object-fit: contain; mix-blend-mode: multiply; }
+  .pic .ph { font-size: 64px; opacity: .35; }
+  .pic { position: relative; } .pic img { cursor: zoom-in; }
+  .zoom { position: absolute; bottom: 8px; inset-inline-start: 8px; width: 36px; height: 36px; padding: 0; font-size: 17px; border-radius: 50%; background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+  .lb { position: fixed; inset: 0; z-index: 10; background: rgba(15,16,30,.82); display: flex; align-items: center; justify-content: center; cursor: zoom-out; padding: 20px; }
+  .lb img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 14px; }
+  .name { font-size: 19px; font-weight: 700; line-height: 1.35; }
+
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .store { border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 8px 14px; text-align: center; background: #fff; }
+  .store.mystery { border-style: dashed; border-color: #f3b4ba; background: #fff6f7; }
+  .store.revealed { border-style: solid; border-color: var(--red); }
+  .store img { height: 44px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto 8px; }
+  .store .p { font-size: 30px; font-weight: 800; letter-spacing: -.5px; }
+  .store .p small { font-size: 16px; font-weight: 600; margin-inline-end: 2px; }
+  .store .where { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .mystery .p { color: var(--red); }
+
+  .dots { display: flex; justify-content: center; gap: 6px; margin: 2px 0 12px; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .dots i.on { background: var(--ink); }
+  .dots i.win { background: var(--green); }
+
+  form { display: flex; gap: 8px; }
+  .field { flex: 1; position: relative; }
+  .field b { position: absolute; inset-inline-start: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 20px; }
+  input { width: 100%; font-size: 22px; font-weight: 700; padding: 13px 14px; padding-inline-start: 36px; border: 2px solid var(--line); border-radius: 14px; outline: none; background: #fff; color: var(--ink); text-align: center; }
+  input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px #dbe4ff; }
+  button { font: inherit; font-size: 18px; font-weight: 700; padding: 0 24px; border: 0; border-radius: 14px; background: var(--ink); color: #fff; cursor: pointer; transition: transform .08s; }
+  button:active { transform: scale(.97); } button:disabled { background: #c4c7d0; cursor: default; }
+
+  .g { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding: 12px 16px; border-radius: 14px; background: #fff;
+       border: 1.5px solid var(--line); box-shadow: 0 2px 8px rgba(30,41,90,.04); animation: pop .25s ease-out; }
+  .g .v { font-size: 20px; font-weight: 800; }
+  .g .h { font-size: 14px; font-weight: 700; padding: 4px 12px; border-radius: 99px; color: #fff; }
+  .g.far .h { background: var(--red); } .g.near .h { background: var(--amber); } .g.win .h { background: var(--green); }
+  .g.win { border-color: var(--green); background: #f0fdf4; }
+  @keyframes pop { from { transform: translateY(-6px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  #end { text-align: center; }
+  #end .big { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  #end .sub { color: var(--muted); margin-bottom: 12px; }
+  #end button { background: var(--green); padding: 12px 28px; }
+  .chart { margin: 14px 0 16px; }
+  .chart h3 { margin: 0 0 2px; font-size: 14px; }
+  .chart .cap { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .bars { direction: ltr; display: flex; align-items: flex-end; gap: 3px; height: 130px; padding-top: 6px; }
+  .bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; position: relative; }
+  .bar i { display: block; width: 100%; background: #c7d2fe; border-radius: 4px 4px 0 0; }
+  .bar.me i { background: var(--red); }
+  .bar .n { font-size: 11px; font-weight: 800; color: #fff; background: var(--red); border-radius: 99px; padding: 1px 6px; margin-bottom: 3px; white-space: nowrap; position: relative; z-index: 1; }
+  .bar.zero::before { content: ""; position: absolute; left: -2px; top: 0; bottom: 14px; border-left: 2px dashed #9ca3af; }
+  .bar { padding-bottom: 16px; }
+  .bar .n:empty { display: none; }
+  .bar em { font-style: normal; font-size: 10px; color: var(--muted); position: absolute; left: 0; bottom: 0; transform: translateX(-50%); white-space: nowrap; }
+  .axis { direction: ltr; display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px; }
+  .foot .st { display: inline-flex; gap: 18px; background: #fff; padding: 8px 16px; border-radius: 99px; box-shadow: 0 2px 8px rgba(30,41,90,.05); }
+  .credit { font-size: 11px; color: #9ca3af; margin-top: 10px; }
+  .how { font-size: 13px; color: var(--muted); text-align: center; margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>פריי<span>סדל</span></h1>
+    <div class="tag">כמה זה עולה בסופר-פארם?</div>
+    <div class="num" id="num"></div>
+  </header>
+
+  <div class="card product">
+    <div class="pic" id="pic"><span class="ph">🛒</span></div>
+    <div class="name" id="name"></div>
+    <div class="vs">
+      <div class="store">
+        <img src="img/gp.jpg" alt="Good Pharm">
+        <div class="p"><small>₪</small><span id="gp"></span></div>
+        <div class="where">כיכר רבין ת״א</div>
+      </div>
+      <div class="store mystery" id="sp">
+        <img src="img/sp.png" alt="סופר-פארם">
+        <div class="p"><small>₪</small><span id="spv">?</span></div>
+        <div class="where">אבן גבירול</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="how">6 ניחושים · בטווח של 5% מהמחיר – ניצחון</p>
+  <div class="dots" id="dots"></div>
+  <form id="f">
+    <div class="field"><b>₪</b><input id="in" type="number" step="0.1" min="0" inputmode="decimal" placeholder="0.00" required autofocus></div>
+    <button id="go">נחש</button>
+  </form>
+  <div id="guesses"></div>
+  <div class="card" id="end" hidden style="margin-top:14px"></div>
+
+  <div class="foot">
+    <div class="st" id="stats"></div>
+    <div class="credit" id="credit"></div>
+  </div>
+</main>
+
+<script src="puzzle.js"></script>
+<script>
+const MAX = 6, TOL = 0.05, $ = id => document.getElementById(id);
+const fmt = n => n.toFixed(2);
+const load = (k, d) => JSON.parse(localStorage.getItem(k) || "null") ?? d;
+const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+const yesterday = d => new Date(Date.parse(d) - 864e5).toISOString().slice(0, 10);
+
+(p => {
+  const key = "pd:" + p.date + p.barcode;
+  let guesses = load(key, []);
+  const err = g => Math.abs(g - p.spPrice) / p.spPrice;
+  const cls = g => err(g) <= TOL ? "win" : err(g) <= 0.15 ? "near" : "far";
+  const won = () => guesses.some(g => cls(g) == "win"), done = () => won() || guesses.length >= MAX;
+
+  $("num").textContent = `חידה #${p.n} · ${p.date.split("-").reverse().join(".")}`;
+  $("name").textContent = p.name;
+  $("gp").textContent = fmt(p.gpPrice);
+  if (p.image) {
+    $("pic").innerHTML = `<img alt="" src="${p.image}"><button type="button" class="zoom" id="zoom" aria-label="הגדלת תמונה">🔍</button>`;
+    const open = () => {
+      const lb = document.createElement("div"), im = new Image();
+      lb.className = "lb"; im.src = p.image.replace(/\.\d+\.jpg$/, ".full.jpg");
+      im.onerror = () => { im.onerror = null; im.src = p.image; };  // not every product has a .full version
+      lb.append(im); lb.onclick = () => lb.remove(); document.body.append(lb);
+      document.addEventListener("keydown", function k(e) { if (e.key == "Escape") { lb.remove(); document.removeEventListener("keydown", k); } });
+    };
+    $("zoom").onclick = $("pic").querySelector("img").onclick = open;
+    $("credit").textContent = "תמונה: Open Food Facts (CC-BY-SA)";
+  }
+
+  function chart() {  // histogram of (SP - GP) / GP across all matched products; first/last bins are open-ended
+    const d = p.dist, max = Math.max(...d.counts), zero = -d.lo / d.step;
+    const mine = Math.min(d.counts.length - 1, Math.max(0, Math.floor((p.dev - d.lo) / d.step)));
+    const bars = d.counts.map((n, i) => `<div class="bar${i == mine ? " me" : ""}${i == zero ? " zero" : ""}">
+      <span class="n">${i == mine ? (p.dev > 0 ? "+" : "") + p.dev + "%" : ""}</span><i style="height:${Math.max(2, n / max * 88)}px"></i>
+      <em>${i % 2 == 0 ? d.lo + i * d.step : ""}</em></div>`).join("");
+    return `<div class="chart"><h3>איפה המוצר הזה ביחס לכל השאר?</h3>
+      <div class="cap">ב-${Math.round(d.spPricier / d.total * 100)}% מתוך ${d.total} מוצרים משותפים סופר-פארם יקר יותר · % הפרש מגוד פארם</div>
+      <div class="bars">${bars}</div>
+      <div class="axis"><span>← סופר-פארם זול יותר</span><span>סופר-פארם יקר יותר →</span></div></div>`;
+  }
+  function stats() {
+    const s = load("pd:stats", { streak: 0, last: "", played: 0, wins: 0 });
+    $("stats").innerHTML = `<span>🏆 ${s.wins}/${s.played}</span><span>🔥 רצף ${s.streak}</span>`;
+  }
+  function finish() {  // record stats once per day
+    const s = load("pd:stats", { streak: 0, last: "", played: 0, wins: 0 });
+    if (s.lastPlayed == p.date) return;
+    s.lastPlayed = p.date; s.played++;
+    if (won()) { s.wins++; s.streak = s.last == yesterday(p.date) ? s.streak + 1 : 1; s.last = p.date; } else s.streak = 0;
+    save("pd:stats", s);
+  }
+  function render() {
+    $("dots").innerHTML = Array.from({ length: MAX }, (_, i) =>
+      `<i class="${i < guesses.length ? (cls(guesses[i]) == "win" ? "win" : "on") : ""}"></i>`).join("");
+    $("guesses").innerHTML = guesses.map(g =>
+      `<div class="g ${cls(g)}"><span class="v">₪${fmt(g)}</span><span class="h">${cls(g) == "win" ? "✓ בול!" : g < p.spPrice ? "↑ יותר" : "↓ פחות"}</span></div>`).join("");
+    const over = done();
+    $("in").disabled = $("go").disabled = over;
+    $("end").hidden = !over;
+    if (over) {
+      $("spv").textContent = fmt(p.spPrice); $("sp").className = "store revealed";
+      $("end").innerHTML = `<div class="big">${won() ? `🎉 נכון! ב-${guesses.length} ניחושים` : "😅 לא הפעם"}</div>
+        <div class="sub">סופר-פארם ${p.dev > 0 ? "יקר" : "זול"} ב-${Math.abs(p.dev)}% (₪${fmt(Math.abs(p.spPrice - p.gpPrice))}) מגוד פארם</div>
+        ${chart()}
+        <button id="share">שתפו תוצאה</button>`;
+      $("share").onclick = () => {
+        const t = `פרייסדל #${p.n} ${won() ? guesses.length : "X"}/${MAX}\n` +
+          guesses.map(g => ({ win: "🟩", near: "🟨", far: "🟥" })[cls(g)] + (cls(g) == "win" ? "" : g < p.spPrice ? "⬆️" : "⬇️")).join("");
+        navigator.clipboard.writeText(t); $("share").textContent = "הועתק ✓";
+      };
+      finish();
+    }
+    stats();
+  }
+  render();
+
+  $("f").onsubmit = e => {
+    e.preventDefault();
+    const g = parseFloat($("in").value);
+    if (!(g >= 0)) return;
+    guesses.push(g); save(key, guesses); $("in").value = "";
+    render();
+  };
+})(window.PUZZLE);
+</script>
+</body>
+</html>
