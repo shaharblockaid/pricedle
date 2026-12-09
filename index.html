@@ -190,7 +190,8 @@ const yesterday = d => new Date(Date.parse(d) - 864e5).toISOString().slice(0, 10
         <button id="share">שתפו תוצאה</button>`;
       $("share").onclick = () => {
         const t = `פרייסדל #${p.n} ${won() ? guesses.length : "X"}/${MAX}\n` +
-          guesses.map(g => ({ win: "🟩", near: "🟨", far: "🟥" })[cls(g)] + (cls(g) == "win" ? "" : g < p.spPrice ? "⬆️" : "⬇️")).join("");
+          guesses.map(g => ({ win: "🟩", near: "🟨", far: "🟥" })[cls(g)] + (cls(g) == "win" ? "" : g < p.spPrice ? "⬆️" : "⬇️")).join("") +
+          "\nhttps://shaharblockaid.github.io/pricedle/";
         navigator.clipboard.writeText(t); $("share").textContent = "הועתק ✓";
       };
       finish();
