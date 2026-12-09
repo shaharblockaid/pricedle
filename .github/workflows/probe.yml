@@ -3,8 +3,9 @@ on: workflow_dispatch
 jobs:
   probe:
     runs-on: ubuntu-latest
-    env:
-      TZ: Asia/Jerusalem
     steps:
-      - uses: actions/checkout@v4
-      - run: mkdir /tmp/t && cp build_puzzle.py /tmp/t && cd /tmp/t && python3 build_puzzle.py && cat puzzle.json
+      - run: |
+          curl -s -m 60 -o /tmp/sp.html -w "status=%{http_code} size=%{size_download}\n" "https://prices.super-pharm.co.il/?BranchName-equals=%D7%A1%D7%95%D7%A4%D7%A8-%D7%A4%D7%90%D7%A8%D7%9D+%D7%90%D7%91%D7%9F+%D7%92%D7%91%D7%99%D7%A8%D7%95%D7%9C" -A "Mozilla/5.0"
+          head -c 600 /tmp/sp.html
+          echo; grep -c "PriceFull" /tmp/sp.html
+          curl -s -m 30 https://ipinfo.io/country
