@@ -1,0 +1,10 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Jerusalem
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir /tmp/t && cp build_puzzle.py /tmp/t && cd /tmp/t && python3 build_puzzle.py && cat puzzle.json
