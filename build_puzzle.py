@@ -7,6 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GP = "https://goodpharm.binaprojects.com"
 GP_STORE = "51"
 SP = "https://prices.super-pharm.co.il"
+ROUNDS, LAUNCH = 3, date(2026, 12, 9)
 SP_BRANCH = "סופר-פארם אבן גבירול"
 UA = {"User-Agent": "Mozilla/5.0"}
 
@@ -90,16 +91,19 @@ def main():
         counts[min(nb - 1, max(0, int((dev(c) - lo) // step)))] += 1
     dist = {"lo": lo, "step": step, "counts": counts, "total": len(base), "spPricier": sum(dev(c) > 0 for c in base)}
     order = random.Random(today).sample(cand, len(cand))
-    c, img = order[0], ""
-    for k in order[:60]:  # prefer a product that has a picture; fall back to the first pick (text only)
-        if image(k):
-            c, img = k, image(k)
-            break
-    json.dump({"date": today, "n": len(used) + 1, "barcode": c, "name": g[c]["name"], "image": img, "gpPrice": g[c]["price"], "spPrice": s[c]["price"], "dev": round(dev(c), 1), "dist": dist},
-              open(puzzle_path, "w"), ensure_ascii=False, indent=1)
-    json.dump(used + [c], open(used_path, "w"))
+    if len(order) < ROUNDS:
+        sys.exit("not enough candidates left")
+    pick, imgs = [], {}
+    for k in order[:60]:  # prefer products that have a picture; fill up with text-only ones
+        if len(pick) < ROUNDS and (imgs.setdefault(k, image(k))):
+            pick.append(k)
+    pick += [k for k in order if k not in pick][:ROUNDS - len(pick)]
+    rounds = [{"barcode": c, "name": g[c]["name"], "image": imgs.get(c, ""), "gpPrice": g[c]["price"], "spPrice": s[c]["price"], "dev": round(dev(c), 1)} for c in pick]
+    json.dump({"date": today, "n": (date.today() - LAUNCH).days + 1, "dist": dist, "rounds": rounds}, open(puzzle_path, "w"), ensure_ascii=False, indent=1)
+    json.dump(used + pick, open(used_path, "w"))
     open(js_path, "w").write("window.PUZZLE = " + open(puzzle_path).read() + ";\n")
-    print(f"{today}: {c} {g[c]['name']} gp={g[c]['price']} sp={s[c]['price']} (pool {len(cand)})")
+    for r in rounds:
+        print(f"{today}: {r['barcode']} {r['name']} gp={r['gpPrice']} sp={r['spPrice']} img={bool(r['image'])} (pool {len(cand)})")
 
 
 if __name__ == "__main__":
