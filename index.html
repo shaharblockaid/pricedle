@@ -113,7 +113,7 @@
     </div>
   </div>
 
-  <p class="how">6 ניחושים · בטווח של 5% מהמחיר – ניצחון</p>
+  <p class="how">6 ניחושים · בטווח של 5% או ₪2 מהמחיר – ניצחון</p>
   <div class="dots" id="dots"></div>
   <form id="f">
     <div class="field"><b>₪</b><input id="in" type="number" step="0.1" min="0" inputmode="decimal" placeholder="0.00" required autofocus></div>
@@ -132,7 +132,7 @@
 
 <script src="puzzle.js"></script>
 <script>
-const MAX = 6, TOL = 0.05, $ = id => document.getElementById(id);
+const MAX = 6, TOL = 0.05, MAXD = 2, $ = id => document.getElementById(id);
 const fmt = n => n.toFixed(2);
 const load = (k, d) => JSON.parse(localStorage.getItem(k) || "null") ?? d;
 const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
@@ -140,7 +140,7 @@ const yesterday = d => new Date(Date.parse(d) - 864e5).toISOString().slice(0, 10
 
 (P => {
   const R = P.rounds, key = r => "pd:" + P.date + r.barcode;
-  const cls = (r, g) => { const e = Math.abs(g - r.spPrice) / r.spPrice; return e <= TOL ? "win" : e <= 0.15 ? "near" : "far"; };
+  const cls = (r, g) => { const d = Math.abs(g - r.spPrice); return d <= Math.min(TOL * r.spPrice, MAXD) ? "win" : d / r.spPrice <= 0.15 ? "near" : "far"; };
   const gs = r => load(key(r), []);
   const won = r => gs(r).some(g => cls(r, g) == "win"), done = r => won(r) || gs(r).length >= MAX;
   const sq = r => gs(r).map(g => ({ win: "🟩", near: "🟨", far: "🟥" })[cls(r, g)] + (cls(r, g) == "win" ? "" : g < r.spPrice ? "⬆️" : "⬇️")).join("");
