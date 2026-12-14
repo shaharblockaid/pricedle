@@ -81,8 +81,11 @@
   #sum { text-align: center; }
   #sum .big { font-size: 24px; font-weight: 800; margin-bottom: 12px; }
   #sum .row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin-top: 8px; border: 1.5px solid var(--line); border-radius: 14px; text-align: start; }
-  #sum .row b { font-size: 20px; } #sum .row .t { flex: 1; font-size: 14px; font-weight: 600; line-height: 1.3; }
-  #sum .row small { display: block; font-weight: 400; color: var(--muted); }
+  #sum .big small { font-size: 16px; color: var(--muted); font-weight: 600; }
+  #sum .sub { color: var(--muted); margin: -6px 0 6px; }
+  #sum .row span { text-align: center; line-height: 1.1; } #sum .row span b { display: block; font-size: 18px; } #sum .row span small { display: block; font-size: 11px; }
+  #sum .row > b { font-size: 20px; } #sum .row .t { flex: 1; font-size: 14px; font-weight: 600; line-height: 1.3; }
+  #sum .row .t small { display: block; font-weight: 400; color: var(--muted); }
   #sum button { background: var(--green); padding: 12px 28px; margin-top: 14px; }
   .how { font-size: 13px; color: var(--muted); text-align: center; margin: 0 0 12px; }
 </style>
@@ -132,7 +135,7 @@
 
 <script src="puzzle.js"></script>
 <script>
-const MAX = 6, TOL = 0.05, MAXD = 2, $ = id => document.getElementById(id);
+const PTS = [100, 80, 60, 45, 30, 20], MAX = PTS.length, TOL = 0.05, MAXD = 2, $ = id => document.getElementById(id);
 const fmt = n => n.toFixed(2);
 const load = (k, d) => JSON.parse(localStorage.getItem(k) || "null") ?? d;
 const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
@@ -143,6 +146,7 @@ const yesterday = d => new Date(Date.parse(d) - 864e5).toISOString().slice(0, 10
   const cls = (r, g) => { const d = Math.abs(g - r.spPrice); return d <= Math.min(TOL * r.spPrice, MAXD) ? "win" : d / r.spPrice <= 0.15 ? "near" : "far"; };
   const gs = r => load(key(r), []);
   const won = r => gs(r).some(g => cls(r, g) == "win"), done = r => won(r) || gs(r).length >= MAX;
+  const pts = r => won(r) ? PTS[gs(r).length - 1] : 0, total = () => R.reduce((a, r) => a + pts(r), 0);
   const sq = r => gs(r).map(g => ({ win: "🟩", near: "🟨", far: "🟥" })[cls(r, g)] + (cls(r, g) == "win" ? "" : g < r.spPrice ? "⬆️" : "⬇️")).join("");
   let i = Math.max(0, R.findIndex(r => !done(r))), sumView = R.every(done);
 
@@ -189,11 +193,11 @@ const yesterday = d => new Date(Date.parse(d) - 864e5).toISOString().slice(0, 10
   }
   function summary() {
     const n = R.filter(won).length;
-    $("sum").innerHTML = `<div class="big">${n == R.length ? "🏆" : n ? "👏" : "😅"} ${n}/${R.length} נכון</div>` +
-      R.map(r => `<div class="row"><b>${won(r) ? "🟩" : "🟥"}</b><div class="t">${r.name}<small>גוד פארם ₪${fmt(r.gpPrice)} · סופר-פארם ₪${fmt(r.spPrice)} (${r.dev > 0 ? "+" : ""}${r.dev}%)</small></div><span>${won(r) ? gs(r).length + "/" + MAX : "✗"}</span></div>`).join("") +
+    $("sum").innerHTML = `<div class="big">${n == R.length ? "🏆" : n ? "👏" : "😅"} <span dir="ltr">${total()} <small>/ ${PTS[0] * R.length}</small></span></div><div class="sub">${n}/${R.length} נכון</div>` +
+      R.map(r => `<div class="row"><b>${won(r) ? "🟩" : "🟥"}</b><div class="t">${r.name}<small>גוד פארם ₪${fmt(r.gpPrice)} · סופר-פארם ₪${fmt(r.spPrice)} (${r.dev > 0 ? "+" : ""}${r.dev}%)</small></div><span><b>${pts(r)}</b><small>${won(r) ? gs(r).length + "/" + MAX : "✗"}</small></span></div>`).join("") +
       `<button id="share">שתפו תוצאה</button>`;
     $("share").onclick = () => {
-      navigator.clipboard.writeText(`פרייסדל #${P.n} ${n}/${R.length}\n${R.map(sq).join("\n")}\nhttps://shaharblockaid.github.io/pricedle/`);
+      navigator.clipboard.writeText(`פרייסדל #${P.n} · ${total()}/${PTS[0] * R.length} (${n}/${R.length})\n${R.map(sq).join("\n")}\nhttps://shaharblockaid.github.io/pricedle/`);
       $("share").textContent = "הועתק ✓";
     };
   }
