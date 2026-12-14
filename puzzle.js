@@ -1,52 +1,52 @@
 window.PUZZLE = {
- "date": "2026-12-10",
- "n": 2,
+ "date": "2026-12-14",
+ "n": 6,
  "dist": {
   "lo": -40,
   "step": 10,
   "counts": [
    3,
    2,
-   6,
+   5,
    4,
    181,
-   259,
-   243,
-   117,
-   112,
-   64,
+   260,
+   242,
+   114,
+   116,
+   65,
    47,
    16,
-   20,
-   10
+   22,
+   12
   ],
-  "total": 1084,
-  "spPricier": 1026
+  "total": 1089,
+  "spPricier": 1029
  },
  "rounds": [
   {
-   "barcode": "5000396021202",
-   "name": "ריץ - קרקר 200 גרם בד\"צ",
-   "image": "https://images.openfoodfacts.org/images/products/500/039/602/1202/front_en.107.400.jpg",
-   "gpPrice": 14.9,
+   "barcode": "3600524166694",
+   "name": "לוריאל - אלביב שמפו Hydra Pure מטהר עד 72 שעות 500 מ\"ל",
+   "image": "https://images.openproductsfacts.org/images/products/360/052/416/6694/front_en.11.400.jpg",
+   "gpPrice": 18.9,
+   "spPrice": 19.9,
+   "dev": 5.3
+  },
+  {
+   "barcode": "7290011017866",
+   "name": "קוקה קולה - פחית 330 מ\"ל",
+   "image": "https://images.openfoodfacts.org/images/products/729/001/101/7866/front_en.11.400.jpg",
+   "gpPrice": 6.9,
    "spPrice": 8.9,
-   "dev": -40.3
+   "dev": 29.0
   },
   {
-   "barcode": "7290000066332",
-   "name": "אוסם - אפרופו 50 גרם",
-   "image": "https://images.openfoodfacts.org/images/products/729/000/006/6332/front_en.7.400.jpg",
-   "gpPrice": 5.9,
-   "spPrice": 7.9,
-   "dev": 33.9
-  },
-  {
-   "barcode": "3059944021197",
-   "name": "ויט - קרם להסרת שיער לעור רגיש 400 מ\"ל",
-   "image": "https://images.openbeautyfacts.org/images/products/305/994/402/1197/front_nl.3.400.jpg",
-   "gpPrice": 49.9,
-   "spPrice": 70.9,
-   "dev": 42.1
+   "barcode": "8420822132482",
+   "name": "יעקבי - KH-7 סופר מסיר כתמים 750 מ\"ל",
+   "image": "https://images.openproductsfacts.org/images/products/842/082/213/2482/front_en.5.400.jpg",
+   "gpPrice": 22.9,
+   "spPrice": 20.9,
+   "dev": -8.7
   }
  ]
 };
