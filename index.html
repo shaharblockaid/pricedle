@@ -181,6 +181,7 @@ const T = () => L[lang];
 (P => {
   const R = P.rounds, key = r => "pd:" + P.date + r.barcode;
   const cls = (r, g) => { const d = Math.abs(g - r.spPrice); return d <= Math.min(TOL * r.spPrice, MAXD) ? "win" : d / r.spPrice <= 0.15 ? "near" : "far"; };
+  const nm = r => lang == "en" && r.nameEn ? r.nameEn : r.name;  // English name falls back to Hebrew
   const gs = r => load(key(r), []);
   const won = r => gs(r).some(g => cls(r, g) == "win"), done = r => won(r) || gs(r).length >= MAX;
   const pts = r => won(r) ? PTS[gs(r).length - 1] : 0, total = () => R.reduce((a, r) => a + pts(r), 0);
@@ -190,7 +191,7 @@ const T = () => L[lang];
   
   function show(r) {
     $("num").textContent = T().num(P.n, dateStr, i + 1, R.length);
-    $("name").textContent = r.name;
+    $("name").textContent = nm(r);
     $("gp").textContent = fmt(r.gpPrice);
     $("spv").textContent = "?"; $("sp").className = "store mystery";
     if (!r.image) { $("pic").innerHTML = '<span class="ph">🛒</span>'; return; }
@@ -230,7 +231,7 @@ const T = () => L[lang];
   function summary() {
     const n = R.filter(won).length;
     $("sum").innerHTML = `<div class="big">${n == R.length ? "🏆" : n ? "👏" : "😅"} <span dir="ltr">${total()} <small>/ ${PTS[0] * R.length}</small></span></div><div class="sub">${T().right(n, R.length)}</div>` +
-      R.map(r => `<div class="row"><b>${won(r) ? "🟩" : "🟥"}</b><div class="t"><bdi>${r.name}</bdi><small>${T().gp} ₪${fmt(r.gpPrice)} · ${T().sp} ₪${fmt(r.spPrice)} (${r.dev > 0 ? "+" : ""}${r.dev}%)</small></div><span><b>${pts(r)}</b><small>${won(r) ? gs(r).length + "/" + MAX : "✗"}</small></span></div>`).join("") +
+      R.map(r => `<div class="row"><b>${won(r) ? "🟩" : "🟥"}</b><div class="t"><bdi>${nm(r)}</bdi><small>${T().gp} ₪${fmt(r.gpPrice)} · ${T().sp} ₪${fmt(r.spPrice)} (${r.dev > 0 ? "+" : ""}${r.dev}%)</small></div><span><b>${pts(r)}</b><small>${won(r) ? gs(r).length + "/" + MAX : "✗"}</small></span></div>`).join("") +
       `<button id="share">${T().share}</button>`;
     $("share").onclick = () => {
       navigator.clipboard.writeText(`${T().shareHead(P.n, total(), PTS[0] * R.length, n, R.length)}\n${R.map(sq).join("\n")}\nhttps://shaharblockaid.github.io/pricedle/`);

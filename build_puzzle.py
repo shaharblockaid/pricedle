@@ -1,6 +1,6 @@
 """Daily job: fetch both stores' PriceFull/PromoFull, pick today's product, write puzzle.json.
 Run once a day after 07:00 Israel time (Super-Pharm publishes ~07:00). Stdlib only."""
-import gzip, json, os, random, re, sys, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+import gzip, json, os, random, re, subprocess, sys, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -61,13 +61,35 @@ def image(barcode):
     return ""
 
 
+def translate(names):
+    """Hebrew -> English product names via the local `claude` CLI; [] on any failure (UI falls back to Hebrew)."""
+    prompt = ("Translate these Israeli pharmacy product names from Hebrew to English. Keep brand names in their usual Latin spelling "
+              "and keep sizes/units (ml, g, pcs). Reply with only a JSON array of strings, same order:\n" + json.dumps(names, ensure_ascii=False))
+    try:
+        out = subprocess.run(["claude", "-p", "--model", "haiku", prompt], capture_output=True, text=True, timeout=180).stdout
+        en = json.loads(out[out.index("["): out.rindex("]") + 1])
+        return en if len(en) == len(names) and all(isinstance(x, str) for x in en) else []
+    except Exception as e:
+        print("translate failed:", e)
+        return []
+
+
+def add_english(path):  # fill nameEn for rounds that lack it; also retried on later runs if translation failed
+    d = json.load(open(path))
+    todo = [r for r in d["rounds"] if not r.get("nameEn")]
+    for r, en in zip(todo, translate([r["name"] for r in todo])):
+        r["nameEn"] = en
+    json.dump(d, open(path, "w"), ensure_ascii=False, indent=1)
+    open(os.path.join(HERE, "puzzle.js"), "w").write("window.PUZZLE = " + open(path).read() + ";\n")
+
+
 def main():
     today = date.today().isoformat()
     puzzle_path, used_path = os.path.join(HERE, "puzzle.json"), os.path.join(HERE, "used.json")
     used = json.load(open(used_path)) if os.path.exists(used_path) else []
     js_path = os.path.join(HERE, "puzzle.js")  # script tag works from file://, fetch() doesn't
     if os.path.exists(puzzle_path) and json.load(open(puzzle_path))["date"] == today:
-        open(js_path, "w").write("window.PUZZLE = " + open(puzzle_path).read() + ";\n")
+        add_english(puzzle_path)
         return print("already built for", today)
 
     g, s = items(gp_file("PriceFull")), items(sp_file("PriceFull"))
@@ -101,7 +123,7 @@ def main():
     rounds = [{"barcode": c, "name": g[c]["name"], "image": imgs.get(c, ""), "gpPrice": g[c]["price"], "spPrice": s[c]["price"], "dev": round(dev(c), 1)} for c in pick]
     json.dump({"date": today, "n": (date.today() - LAUNCH).days + 1, "dist": dist, "rounds": rounds}, open(puzzle_path, "w"), ensure_ascii=False, indent=1)
     json.dump(used + pick, open(used_path, "w"))
-    open(js_path, "w").write("window.PUZZLE = " + open(puzzle_path).read() + ";\n")
+    add_english(puzzle_path)
     for r in rounds:
         print(f"{today}: {r['barcode']} {r['name']} gp={r['gpPrice']} sp={r['spPrice']} img={bool(r['image'])} (pool {len(cand)})")
 
