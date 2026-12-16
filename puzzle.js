@@ -30,7 +30,8 @@ window.PUZZLE = {
    "image": "https://images.openproductsfacts.org/images/products/872/018/159/4953/front_en.5.400.jpg",
    "gpPrice": 19.9,
    "spPrice": 21.9,
-   "dev": 10.1
+   "dev": 10.1,
+   "nameEn": "Dove - Whole Body Deodorant Spray - raspberry & rose scent"
   },
   {
    "barcode": "7290000110851",
@@ -38,7 +39,8 @@ window.PUZZLE = {
    "image": "https://images.openfoodfacts.org/images/products/729/000/011/0851/front_en.5.400.jpg",
    "gpPrice": 6.9,
    "spPrice": 8.9,
-   "dev": 29.0
+   "dev": 29.0,
+   "nameEn": ""
   },
   {
    "barcode": "3600542310444",
@@ -46,7 +48,8 @@ window.PUZZLE = {
    "image": "https://images.openbeautyfacts.org/images/products/360/054/231/0444/front_en.4.400.jpg",
    "gpPrice": 12.9,
    "spPrice": 17.9,
-   "dev": 38.8
+   "dev": 38.8,
+   "nameEn": "Garnier - Magnesium ultra dry 72h"
   }
  ]
 };

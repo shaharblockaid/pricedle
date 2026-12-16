@@ -49,16 +49,29 @@ nums = lambda t: set(re.findall(r"\d+(?:\.\d+)?", t))
 OFF_HOSTS = ["openfoodfacts", "openbeautyfacts", "openproductsfacts"]  # open barcode->image DBs, ~10% coverage
 
 
-def image(barcode):
+_off = {}
+
+
+def off(barcode):
+    """Open Food/Beauty/Products Facts lookup (cached): front image + English name, '' when missing."""
+    if barcode in _off:
+        return _off[barcode]
+    out = {"image": "", "nameEn": ""}
     for h in OFF_HOSTS:
         try:
-            url = f"https://world.{h}.org/api/v2/product/{barcode}.json?fields=image_front_url"
-            d = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "pricedle/0.1"}), timeout=20).read())
-            if (d.get("product") or {}).get("image_front_url"):
-                return d["product"]["image_front_url"]
+            url = f"https://world.{h}.org/api/v2/product/{barcode}.json?fields=image_front_url,product_name,product_name_en,brands"
+            p = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "pricedle/0.1"}), timeout=20).read()).get("product") or {}
         except Exception:
-            pass
-    return ""
+            continue
+        out["image"] = out["image"] or p.get("image_front_url") or ""
+        en = next((n.strip() for n in (p.get("product_name_en"), p.get("product_name")) if n and re.search(r"[A-Za-z]{3}", n) and not re.search(r"[א-ת]", n)), "")
+        if en and not out["nameEn"]:
+            brand = (p.get("brands") or "").split(",")[0].strip()
+            out["nameEn"] = en if not brand or brand.lower() in en.lower() or re.search(r"[א-ת]", brand) else f"{brand} - {en}"
+        if out["image"] and out["nameEn"]:
+            break
+    _off[barcode] = out
+    return out
 
 
 def main():
@@ -93,17 +106,17 @@ def main():
     order = random.Random(today).sample(cand, len(cand))
     if len(order) < ROUNDS:
         sys.exit("not enough candidates left")
-    pick, imgs = [], {}
+    pick = []
     for k in order[:60]:  # prefer products that have a picture; fill up with text-only ones
-        if len(pick) < ROUNDS and (imgs.setdefault(k, image(k))):
+        if len(pick) < ROUNDS and off(k)["image"]:
             pick.append(k)
     pick += [k for k in order if k not in pick][:ROUNDS - len(pick)]
-    rounds = [{"barcode": c, "name": g[c]["name"], "image": imgs.get(c, ""), "gpPrice": g[c]["price"], "spPrice": s[c]["price"], "dev": round(dev(c), 1)} for c in pick]
+    rounds = [{"barcode": c, "name": g[c]["name"], "image": off(c)["image"], "nameEn": off(c)["nameEn"], "gpPrice": g[c]["price"], "spPrice": s[c]["price"], "dev": round(dev(c), 1)} for c in pick]
     json.dump({"date": today, "n": (date.today() - LAUNCH).days + 1, "dist": dist, "rounds": rounds}, open(puzzle_path, "w"), ensure_ascii=False, indent=1)
     json.dump(used + pick, open(used_path, "w"))
     open(js_path, "w").write("window.PUZZLE = " + open(puzzle_path).read() + ";\n")
     for r in rounds:
-        print(f"{today}: {r['barcode']} {r['name']} gp={r['gpPrice']} sp={r['spPrice']} img={bool(r['image'])} (pool {len(cand)})")
+        print(f"{today}: {r['barcode']} {r['name']} gp={r['gpPrice']} sp={r['spPrice']} img={bool(r['image'])} en={r['nameEn']!r} (pool {len(cand)})")
 
 
 if __name__ == "__main__":
