@@ -10,8 +10,7 @@
   body { margin: 0; min-height: 100vh; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink);
          background: radial-gradient(1200px 500px at 50% -10%, #e8edff 0%, #f6f7fb 55%, #f6f7fb 100%); }
   main { max-width: 440px; margin: 0 auto; padding: 20px 16px 40px; }
-  header { text-align: center; margin-bottom: 18px; position: relative; }
-  #lang { position: absolute; top: 0; inset-inline-end: 0; padding: 5px 12px; font-size: 12px; font-weight: 700; border-radius: 99px; background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(30,41,90,.1); }
+  header { text-align: center; margin-bottom: 18px; }
   h1 { margin: 0; font-size: 34px; letter-spacing: -.5px; font-weight: 800; }
   h1 span { color: var(--red); }
   .tag { color: var(--muted); font-size: 14px; margin-top: 4px; }
@@ -94,9 +93,8 @@
 <body>
 <main>
   <header>
-    <button type="button" id="lang"></button>
-    <h1 id="logo"></h1>
-    <div class="tag" id="tag"></div>
+    <h1>פריי<span>סדל</span></h1>
+    <div class="tag">כמה זה עולה בסופר-פארם?</div>
     <div class="num" id="num"></div>
   </header>
 
@@ -108,21 +106,21 @@
       <div class="store">
         <img src="img/gp.jpg" alt="Good Pharm">
         <div class="p"><small>₪</small><span id="gp"></span></div>
-        <div class="where" id="gpw"></div>
+        <div class="where">כיכר רבין ת״א</div>
       </div>
       <div class="store mystery" id="sp">
-        <img src="img/sp.png" alt="Super-Pharm" id="spimg">
+        <img src="img/sp.png" alt="סופר-פארם">
         <div class="p"><small>₪</small><span id="spv">?</span></div>
-        <div class="where" id="spw"></div>
+        <div class="where">אבן גבירול</div>
       </div>
     </div>
   </div>
 
-  <p class="how" id="how"></p>
+  <p class="how">6 ניחושים · בטווח של 5% או ₪2 מהמחיר – ניצחון</p>
   <div class="dots" id="dots"></div>
   <form id="f">
     <div class="field"><b>₪</b><input id="in" type="number" step="0.1" min="0" inputmode="decimal" placeholder="0.00" required autofocus></div>
-    <button id="go"></button>
+    <button id="go">נחש</button>
   </form>
   <div id="guesses"></div>
   <div class="card" id="end" hidden style="margin-top:14px"></div>
@@ -143,59 +141,24 @@ const load = (k, d) => JSON.parse(localStorage.getItem(k) || "null") ?? d;
 const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 const yesterday = d => new Date(Date.parse(d) - 864e5).toISOString().slice(0, 10);
 
-const L = {
-  he: {
-    dir: "rtl", btn: "EN", title: "פרייסדל – נחשו את המחיר", logo: "פריי<span>סדל</span>", tag: "כמה זה עולה בסופר-פארם?",
-    gpw: "כיכר רבין ת״א", spw: "אבן גבירול", sp: "סופר-פארם", gp: "גוד פארם", go: "נחש",
-    how: m => `${m} ניחושים · בטווח של 5% או ₪2 מהמחיר – ניצחון`, credit: "תמונות: Open Food Facts (CC-BY-SA)", zoom: "הגדלת תמונה",
-    num: (n, d, i, c) => `חידה #${n} · ${d}` + (i ? ` · מוצר ${i}/${c}` : ""),
-    chartTitle: "איפה המוצר הזה ביחס לכל השאר?",
-    chartCap: (p, t) => `ב-${p}% מתוך ${t} מוצרים משותפים סופר-פארם יקר יותר · % הפרש מגוד פארם`,
-    axisL: "← סופר-פארם זול יותר", axisR: "סופר-פארם יקר יותר →",
-    streak: n => `רצף ${n}`, right: (n, t) => `${n}/${t} נכון`, share: "שתפו תוצאה", copied: "הועתק ✓",
-    shareHead: (n, s, m, w, t) => `פרייסדל #${n} · ${s}/${m} (${w}/${t})`,
-    hit: "✓ בול!", more: "↑ יותר", less: "↓ פחות",
-    won: n => `🎉 נכון! ב-${n} ניחושים`, lost: "😅 לא הפעם",
-    diff: (pricier, p, a) => `סופר-פארם ${pricier ? "יקר" : "זול"} ב-${p}% (₪${a}) מגוד פארם`,
-    next: "למוצר הבא ←", fin: "לסיכום 🏁",
-  },
-  en: {
-    dir: "ltr", btn: "עב", title: "Pricedle – Guess the price", logo: "Price<span>dle</span>", tag: "How much is it at Super-Pharm?",
-    gpw: "Rabin Sq., Tel Aviv", spw: "Ibn Gabirol", sp: "Super-Pharm", gp: "Good Pharm", go: "Guess",
-    how: m => `${m} guesses · within 5% or ₪2 of the price wins`, credit: "Images: Open Food Facts (CC-BY-SA)", zoom: "Zoom image",
-    num: (n, d, i, c) => `Puzzle #${n} · ${d}` + (i ? ` · Product ${i}/${c}` : ""),
-    chartTitle: "Where does this product sit among the rest?",
-    chartCap: (p, t) => `Super-Pharm is pricier on ${p}% of ${t} shared products · % difference vs Good Pharm`,
-    axisL: "← Super-Pharm cheaper", axisR: "Super-Pharm pricier →",
-    streak: n => `Streak ${n}`, right: (n, t) => `${n}/${t} correct`, share: "Share result", copied: "Copied ✓",
-    shareHead: (n, s, m, w, t) => `Pricedle #${n} · ${s}/${m} (${w}/${t})`,
-    hit: "✓ Spot on!", more: "↑ Higher", less: "↓ Lower",
-    won: n => `🎉 Correct! In ${n} ${n == 1 ? "guess" : "guesses"}`, lost: "😅 Not this time",
-    diff: (pricier, p, a) => `Super-Pharm is ${p}% (₪${a}) ${pricier ? "pricier" : "cheaper"} than Good Pharm`,
-    next: "Next product →", fin: "Summary 🏁",
-  },
-};
-let lang = load("pd:lang", navigator.language.startsWith("he") ? "he" : "en");
-const T = () => L[lang];
-
 (P => {
   const R = P.rounds, key = r => "pd:" + P.date + r.barcode;
   const cls = (r, g) => { const d = Math.abs(g - r.spPrice); return d <= Math.min(TOL * r.spPrice, MAXD) ? "win" : d / r.spPrice <= 0.15 ? "near" : "far"; };
-  const nm = r => lang == "en" && r.nameEn ? r.nameEn : r.name;  // English name falls back to Hebrew
   const gs = r => load(key(r), []);
   const won = r => gs(r).some(g => cls(r, g) == "win"), done = r => won(r) || gs(r).length >= MAX;
   const pts = r => won(r) ? PTS[gs(r).length - 1] : 0, total = () => R.reduce((a, r) => a + pts(r), 0);
   const sq = r => gs(r).map(g => ({ win: "🟩", near: "🟨", far: "🟥" })[cls(r, g)] + (cls(r, g) == "win" ? "" : g < r.spPrice ? "⬆️" : "⬇️")).join("");
   let i = Math.max(0, R.findIndex(r => !done(r))), sumView = R.every(done);
 
-  
+  if (R.some(r => r.image)) $("credit").textContent = "תמונות: Open Food Facts (CC-BY-SA)";
+
   function show(r) {
-    $("num").textContent = T().num(P.n, dateStr, i + 1, R.length);
-    $("name").textContent = nm(r);
+    $("num").textContent = `חידה #${P.n} · ${P.date.split("-").reverse().join(".")} · מוצר ${i + 1}/${R.length}`;
+    $("name").textContent = r.name;
     $("gp").textContent = fmt(r.gpPrice);
     $("spv").textContent = "?"; $("sp").className = "store mystery";
     if (!r.image) { $("pic").innerHTML = '<span class="ph">🛒</span>'; return; }
-    $("pic").innerHTML = `<img alt="" src="${r.image}"><button type="button" class="zoom" id="zoom" aria-label="${T().zoom}">🔍</button>`;
+    $("pic").innerHTML = `<img alt="" src="${r.image}"><button type="button" class="zoom" id="zoom" aria-label="הגדלת תמונה">🔍</button>`;
     const open = () => {
       const lb = document.createElement("div"), im = new Image();
       lb.className = "lb"; im.src = r.image.replace(/\.\d+\.jpg$/, ".full.jpg");
@@ -212,14 +175,14 @@ const T = () => L[lang];
     const bars = d.counts.map((n, k) => `<div class="bar${k == mine ? " me" : ""}${k == zero ? " zero" : ""}">
       <span class="n">${k == mine ? (r.dev > 0 ? "+" : "") + r.dev + "%" : ""}</span><i style="height:${Math.max(2, n / max * 88)}px"></i>
       <em>${k % 2 == 0 ? d.lo + k * d.step : ""}</em></div>`).join("");
-    return `<div class="chart"><h3>${T().chartTitle}</h3>
-      <div class="cap">${T().chartCap(Math.round(d.spPricier / d.total * 100), d.total)}</div>
+    return `<div class="chart"><h3>איפה המוצר הזה ביחס לכל השאר?</h3>
+      <div class="cap">ב-${Math.round(d.spPricier / d.total * 100)}% מתוך ${d.total} מוצרים משותפים סופר-פארם יקר יותר · % הפרש מגוד פארם</div>
       <div class="bars">${bars}</div>
-      <div class="axis"><span>${T().axisL}</span><span>${T().axisR}</span></div></div>`;
+      <div class="axis"><span>← סופר-פארם זול יותר</span><span>סופר-פארם יקר יותר →</span></div></div>`;
   }
   function stats() {
     const s = load("pd:stats", { streak: 0, last: "", played: 0, wins: 0 });
-    $("stats").innerHTML = `<span>🏆 ${s.wins}/${s.played}</span><span>🔥 ${T().streak(s.streak)}</span>`;
+    $("stats").innerHTML = `<span>🏆 ${s.wins}/${s.played}</span><span>🔥 רצף ${s.streak}</span>`;
   }
   function finish() {  // record stats once per day, after the last product
     const s = load("pd:stats", { streak: 0, last: "", played: 0, wins: 0 });
@@ -230,45 +193,35 @@ const T = () => L[lang];
   }
   function summary() {
     const n = R.filter(won).length;
-    $("sum").innerHTML = `<div class="big">${n == R.length ? "🏆" : n ? "👏" : "😅"} <span dir="ltr">${total()} <small>/ ${PTS[0] * R.length}</small></span></div><div class="sub">${T().right(n, R.length)}</div>` +
-      R.map(r => `<div class="row"><b>${won(r) ? "🟩" : "🟥"}</b><div class="t"><bdi>${nm(r)}</bdi><small>${T().gp} ₪${fmt(r.gpPrice)} · ${T().sp} ₪${fmt(r.spPrice)} (${r.dev > 0 ? "+" : ""}${r.dev}%)</small></div><span><b>${pts(r)}</b><small>${won(r) ? gs(r).length + "/" + MAX : "✗"}</small></span></div>`).join("") +
-      `<button id="share">${T().share}</button>`;
+    $("sum").innerHTML = `<div class="big">${n == R.length ? "🏆" : n ? "👏" : "😅"} <span dir="ltr">${total()} <small>/ ${PTS[0] * R.length}</small></span></div><div class="sub">${n}/${R.length} נכון</div>` +
+      R.map(r => `<div class="row"><b>${won(r) ? "🟩" : "🟥"}</b><div class="t">${r.name}<small>גוד פארם ₪${fmt(r.gpPrice)} · סופר-פארם ₪${fmt(r.spPrice)} (${r.dev > 0 ? "+" : ""}${r.dev}%)</small></div><span><b>${pts(r)}</b><small>${won(r) ? gs(r).length + "/" + MAX : "✗"}</small></span></div>`).join("") +
+      `<button id="share">שתפו תוצאה</button>`;
     $("share").onclick = () => {
-      navigator.clipboard.writeText(`${T().shareHead(P.n, total(), PTS[0] * R.length, n, R.length)}\n${R.map(sq).join("\n")}\nhttps://shaharblockaid.github.io/pricedle/`);
-      $("share").textContent = T().copied;
+      navigator.clipboard.writeText(`פרייסדל #${P.n} · ${total()}/${PTS[0] * R.length} (${n}/${R.length})\n${R.map(sq).join("\n")}\nhttps://shaharblockaid.github.io/pricedle/`);
+      $("share").textContent = "הועתק ✓";
     };
   }
   function render() {
     $("game").hidden = sumView; $("sum").hidden = !sumView;
-    if (sumView) { $("num").textContent = T().num(P.n, dateStr); finish(); summary(); return stats(); }
+    if (sumView) { $("num").textContent = `חידה #${P.n} · ${P.date.split("-").reverse().join(".")}`; finish(); summary(); return stats(); }
     const r = R[i], g = gs(r), over = done(r);
     $("dots").innerHTML = Array.from({ length: MAX }, (_, k) =>
       `<i class="${k < g.length ? (cls(r, g[k]) == "win" ? "win" : "on") : ""}"></i>`).join("");
     $("guesses").innerHTML = g.map(v =>
-      `<div class="g ${cls(r, v)}"><span class="v">₪${fmt(v)}</span><span class="h">${cls(r, v) == "win" ? T().hit : v < r.spPrice ? T().more : T().less}</span></div>`).join("");
+      `<div class="g ${cls(r, v)}"><span class="v">₪${fmt(v)}</span><span class="h">${cls(r, v) == "win" ? "✓ בול!" : v < r.spPrice ? "↑ יותר" : "↓ פחות"}</span></div>`).join("");
     $("in").disabled = $("go").disabled = over;
     $("end").hidden = !over;
     if (over) {
       $("spv").textContent = fmt(r.spPrice); $("sp").className = "store revealed";
-      $("end").innerHTML = `<div class="big">${won(r) ? T().won(g.length) : T().lost}</div>
-        <div class="sub">${T().diff(r.dev > 0, Math.abs(r.dev), fmt(Math.abs(r.spPrice - r.gpPrice)))}</div>
+      $("end").innerHTML = `<div class="big">${won(r) ? `🎉 נכון! ב-${g.length} ניחושים` : "😅 לא הפעם"}</div>
+        <div class="sub">סופר-פארם ${r.dev > 0 ? "יקר" : "זול"} ב-${Math.abs(r.dev)}% (₪${fmt(Math.abs(r.spPrice - r.gpPrice))}) מגוד פארם</div>
         ${chart(r)}
-        <button id="next">${i < R.length - 1 ? T().next : T().fin}</button>`;
+        <button id="next">${i < R.length - 1 ? "למוצר הבא ←" : "לסיכום 🏁"}</button>`;
       $("next").onclick = () => { if (i < R.length - 1) { i++; show(R[i]); } else sumView = true; render(); scrollTo(0, 0); };
     }
     stats();
   }
-  const dateStr = P.date.split("-").reverse().join(".");
-  function applyLang() {
-    const t = T();
-    document.documentElement.lang = lang; document.documentElement.dir = t.dir; document.title = t.title;
-    $("logo").innerHTML = t.logo; $("tag").textContent = t.tag; $("gpw").textContent = t.gpw; $("spw").textContent = t.spw;
-    $("spimg").alt = t.sp; $("how").textContent = t.how(MAX); $("go").textContent = t.go; $("lang").textContent = t.btn;
-    if (R.some(r => r.image)) $("credit").textContent = t.credit;
-    show(R[i]); render();
-  }
-  $("lang").onclick = () => { lang = lang == "he" ? "en" : "he"; save("pd:lang", lang); applyLang(); };
-  applyLang();
+  show(R[i]); render();
 
   $("f").onsubmit = e => {
     e.preventDefault();

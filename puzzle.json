@@ -30,8 +30,7 @@
    "image": "https://images.openproductsfacts.org/images/products/872/018/159/4953/front_en.5.400.jpg",
    "gpPrice": 19.9,
    "spPrice": 21.9,
-   "dev": 10.1,
-   "nameEn": "Dove - Women's Body Spray Deodorant Raspberry & Rose 150 ml"
+   "dev": 10.1
   },
   {
    "barcode": "7290000110851",
@@ -39,8 +38,7 @@
    "image": "https://images.openfoodfacts.org/images/products/729/000/011/0851/front_en.5.400.jpg",
    "gpPrice": 6.9,
    "spPrice": 8.9,
-   "dev": 29.0,
-   "nameEn": "Telma - Kiphli Onion 70 g"
+   "dev": 29.0
   },
   {
    "barcode": "3600542310444",
@@ -48,8 +46,7 @@
    "image": "https://images.openbeautyfacts.org/images/products/360/054/231/0444/front_en.4.400.jpg",
    "gpPrice": 12.9,
    "spPrice": 17.9,
-   "dev": 38.8,
-   "nameEn": "Garnier - Women's Deodorant Spray Magnesium 150 ml"
+   "dev": 38.8
   }
  ]
 }
