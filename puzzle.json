@@ -1,52 +1,52 @@
 {
- "date": "2026-12-15",
- "n": 7,
+ "date": "2026-12-16",
+ "n": 8,
  "dist": {
   "lo": -40,
   "step": 10,
   "counts": [
    3,
    2,
-   5,
+   6,
    4,
-   183,
-   256,
+   178,
+   255,
    243,
-   113,
-   116,
+   112,
+   115,
    65,
-   47,
+   45,
    16,
    25,
-   12
+   13
   ],
-  "total": 1090,
-  "spPricier": 1029
+  "total": 1082,
+  "spPricier": 1022
  },
  "rounds": [
   {
-   "barcode": "8886467020094",
-   "name": "דאב - קרם רב שימושי פנים וגוף פריחה ורודה 75 מ\"ל",
-   "image": "https://images.openbeautyfacts.org/images/products/888/646/702/0094/front_fr.5.400.jpg",
-   "gpPrice": 10.0,
-   "spPrice": 14.9,
-   "dev": 49.0
-  },
-  {
-   "barcode": "7622300489434",
-   "name": "אוראו - עוגיות פאדג' בציפוי שוקולד חלב 246 גרם",
-   "image": "https://images.openfoodfacts.org/images/products/762/230/048/9434/front_en.96.400.jpg",
+   "barcode": "8720181594953",
+   "name": "דאב - דאודורנט ספריי לאישה לכל הגוף פטל ורדים 150 מ\"ל",
+   "image": "https://images.openproductsfacts.org/images/products/872/018/159/4953/front_en.5.400.jpg",
    "gpPrice": 19.9,
-   "spPrice": 32.9,
-   "dev": 65.3
+   "spPrice": 21.9,
+   "dev": 10.1
   },
   {
-   "barcode": "7290108355482",
-   "name": "קרמה - דאודורנט רול און לאישה לבנדר ואקליפטוס 75 מ\"ל",
-   "image": "https://images.openproductsfacts.org/images/products/729/010/835/5482/front_he.3.400.jpg",
-   "gpPrice": 9.9,
-   "spPrice": 14.9,
-   "dev": 50.5
+   "barcode": "7290000110851",
+   "name": "תלמה - כיפלי בצל 70 גרם",
+   "image": "https://images.openfoodfacts.org/images/products/729/000/011/0851/front_en.5.400.jpg",
+   "gpPrice": 6.9,
+   "spPrice": 8.9,
+   "dev": 29.0
+  },
+  {
+   "barcode": "3600542310444",
+   "name": "גרנייה - דאודורנט ספריי לאישה מגנזיום 150 מ\"ל",
+   "image": "https://images.openbeautyfacts.org/images/products/360/054/231/0444/front_en.4.400.jpg",
+   "gpPrice": 12.9,
+   "spPrice": 17.9,
+   "dev": 38.8
   }
  ]
 }
