@@ -177,7 +177,7 @@ const L = {
     next: "Next product →", fin: "Summary 🏁",
   },
 };
-let lang = load("pd:lang", navigator.language.startsWith("he") ? "he" : "en");
+let lang = load("pd:lang", "he");
 const T = () => L[lang];
 
 (P => {
