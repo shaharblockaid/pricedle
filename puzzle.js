@@ -1,6 +1,6 @@
 window.PUZZLE = {
- "date": "2026-12-16",
- "n": 8,
+ "date": "2026-12-17",
+ "n": 9,
  "dist": {
   "lo": -40,
   "step": 10,
@@ -9,47 +9,47 @@ window.PUZZLE = {
    2,
    6,
    4,
-   178,
+   180,
    255,
-   243,
-   112,
+   242,
+   109,
    115,
    65,
-   45,
+   43,
    16,
    25,
-   13
+   14
   ],
-  "total": 1082,
-  "spPricier": 1022
+  "total": 1079,
+  "spPricier": 1017
  },
  "rounds": [
   {
-   "barcode": "8720181594953",
-   "name": "דאב - דאודורנט ספריי לאישה לכל הגוף פטל ורדים 150 מ\"ל",
-   "image": "https://images.openproductsfacts.org/images/products/872/018/159/4953/front_en.5.400.jpg",
+   "barcode": "8718951819917",
+   "name": "קולגייט - משחת שיניים לילדים 6+ הארי פוטר 50 מ\"ל",
+   "image": "https://images.openbeautyfacts.org/images/products/871/895/181/9917/front_en.3.400.jpg",
+   "nameEn": "Cp harry potter 50",
+   "gpPrice": 11.9,
+   "spPrice": 18.9,
+   "dev": 58.8
+  },
+  {
+   "barcode": "7290000288413",
+   "name": "סנו די - רולאון דוחה יתושים 50 מ\"ל",
+   "image": "https://images.openproductsfacts.org/images/products/729/000/028/8413/front_xx.6.400.jpg",
+   "nameEn": "Sano Dai! (Stop)",
    "gpPrice": 19.9,
-   "spPrice": 21.9,
-   "dev": 10.1,
-   "nameEn": "Dove - Whole Body Deodorant Spray - raspberry & rose scent"
+   "spPrice": 19.9,
+   "dev": 0.0
   },
   {
-   "barcode": "7290000110851",
-   "name": "תלמה - כיפלי בצל 70 גרם",
-   "image": "https://images.openfoodfacts.org/images/products/729/000/011/0851/front_en.5.400.jpg",
-   "gpPrice": 6.9,
-   "spPrice": 8.9,
-   "dev": 29.0,
-   "nameEn": ""
-  },
-  {
-   "barcode": "3600542310444",
-   "name": "גרנייה - דאודורנט ספריי לאישה מגנזיום 150 מ\"ל",
-   "image": "https://images.openbeautyfacts.org/images/products/360/054/231/0444/front_en.4.400.jpg",
-   "gpPrice": 12.9,
-   "spPrice": 17.9,
-   "dev": 38.8,
-   "nameEn": "Garnier - Magnesium ultra dry 72h"
+   "barcode": "8002910043476",
+   "name": "ויט - רצועות שעווה לקו ביקיני ובית שחי 16 יח'",
+   "image": "https://images.openproductsfacts.org/images/products/800/291/004/3476/front_ru.5.400.jpg",
+   "nameEn": "",
+   "gpPrice": 24.9,
+   "spPrice": 46.9,
+   "dev": 88.4
   }
  ]
 };
