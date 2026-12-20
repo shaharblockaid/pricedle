@@ -1,6 +1,6 @@
 {
- "date": "2026-12-17",
- "n": 9,
+ "date": "2026-12-20",
+ "n": 12,
  "dist": {
   "lo": -40,
   "step": 10,
@@ -8,48 +8,48 @@
    3,
    2,
    6,
-   4,
+   3,
    180,
-   255,
-   242,
-   109,
-   115,
-   65,
-   43,
+   250,
+   248,
+   110,
+   107,
+   63,
+   42,
    16,
-   25,
-   14
+   26,
+   13
   ],
-  "total": 1079,
-  "spPricier": 1017
+  "total": 1069,
+  "spPricier": 1008
  },
  "rounds": [
   {
-   "barcode": "8718951819917",
-   "name": "קולגייט - משחת שיניים לילדים 6+ הארי פוטר 50 מ\"ל",
-   "image": "https://images.openbeautyfacts.org/images/products/871/895/181/9917/front_en.3.400.jpg",
-   "nameEn": "Cp harry potter 50",
-   "gpPrice": 11.9,
-   "spPrice": 18.9,
-   "dev": 58.8
+   "barcode": "7622201402402",
+   "name": "מילקה - עוגיות שוקולד צ'יפס קקאו עם קרם חלב 52 גרם",
+   "image": "https://images.openfoodfacts.org/images/products/762/220/140/2402/front_fr.3.400.jpg",
+   "nameEn": "Milka oreo filling",
+   "gpPrice": 7.9,
+   "spPrice": 9.9,
+   "dev": 25.3
   },
   {
-   "barcode": "7290000288413",
-   "name": "סנו די - רולאון דוחה יתושים 50 מ\"ל",
-   "image": "https://images.openproductsfacts.org/images/products/729/000/028/8413/front_xx.6.400.jpg",
-   "nameEn": "Sano Dai! (Stop)",
-   "gpPrice": 19.9,
-   "spPrice": 19.9,
-   "dev": 0.0
+   "barcode": "8720181594823",
+   "name": "דאב - דאודורנט סטיק לאישה לכל הגוף פטל ורדים 75 מ\"ל",
+   "image": "https://images.openbeautyfacts.org/images/products/872/018/159/4823/front_nl.3.400.jpg",
+   "nameEn": "Dove Whole Body Raspberry & Rose Deodorant Stick",
+   "gpPrice": 34.9,
+   "spPrice": 39.9,
+   "dev": 14.3
   },
   {
-   "barcode": "8002910043476",
-   "name": "ויט - רצועות שעווה לקו ביקיני ובית שחי 16 יח'",
-   "image": "https://images.openproductsfacts.org/images/products/800/291/004/3476/front_ru.5.400.jpg",
+   "barcode": "3574669908665",
+   "name": "ג'ונסון - בייבי אל סבון לפני שינה 750 מ\"ל",
+   "image": "https://images.openbeautyfacts.org/images/products/357/466/990/8665/front_es.5.400.jpg",
    "nameEn": "",
-   "gpPrice": 24.9,
-   "spPrice": 46.9,
-   "dev": 88.4
+   "gpPrice": 17.9,
+   "spPrice": 25.9,
+   "dev": 44.7
   }
  ]
 }
