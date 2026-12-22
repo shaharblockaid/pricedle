@@ -1,55 +1,55 @@
 {
- "date": "2026-12-21",
- "n": 13,
+ "date": "2026-12-22",
+ "n": 14,
  "dist": {
   "lo": -40,
   "step": 10,
   "counts": [
-   3,
+   2,
    2,
    6,
    3,
    177,
-   250,
+   253,
    249,
    112,
    109,
-   63,
+   62,
    43,
    16,
-   26,
-   13
+   27,
+   12
   ],
-  "total": 1072,
-  "spPricier": 1010
+  "total": 1073,
+  "spPricier": 1013
  },
  "rounds": [
   {
-   "barcode": "8000500426494",
-   "name": "נוטלה - ממרח אגוזי לוז עם קקאו על בסיס צמחי 350 גרם",
-   "image": "https://images.openfoodfacts.org/images/products/800/050/042/6494/front_en.101.400.jpg",
-   "nameEn": "Ferrero - Nutella Plant-Based",
-   "gpPrice": 22.9,
-   "spPrice": 29.9,
-   "dev": 30.6
-  },
-  {
-   "barcode": "4014400907902",
-   "name": "וורטר - סוכריות חמאה בטעם קרמל בקופסה 42 גרם לל\"ס",
-   "image": "https://images.openfoodfacts.org/images/products/401/440/090/7902/front_en.101.400.jpg",
-   "nameEn": "Storck - Werthers Original Drops Sukkerfri 42g",
-   "gpPrice": 7.9,
-   "spPrice": 9.9,
-   "dev": 25.3
-  },
-  {
-   "barcode": "8700216418416",
-   "name": "הד אנד שולדרס - מן שמפו אולטרה 625 מ\"ל",
-   "image": "https://images.openproductsfacts.org/images/products/870/021/641/8416/front_he.3.400.jpg",
+   "barcode": "3574669907729",
+   "name": "ג'ונסון - בייבי שמפו לתינוק + משאבה גולד 750 מ''ל",
+   "image": "https://images.openbeautyfacts.org/images/products/357/466/990/7729/front_fr.3.400.jpg",
    "nameEn": "",
-   "gpPrice": 22.9,
-   "spPrice": 27.9,
-   "dev": 21.8
+   "gpPrice": 17.9,
+   "spPrice": 30.9,
+   "dev": 72.6
+  },
+  {
+   "barcode": "7622202268298",
+   "name": "מילקה - טבלה שוקולד חלב 90 גרם כשל\"פ",
+   "image": "https://images.openfoodfacts.org/images/products/762/220/226/8298/front_en.5.400.jpg",
+   "nameEn": "",
+   "gpPrice": 7.9,
+   "spPrice": 13.9,
+   "dev": 75.9
+  },
+  {
+   "barcode": "7290000174723",
+   "name": "עלית - שוקולית 500 גרם",
+   "image": "https://images.openfoodfacts.org/images/products/729/000/017/4723/front_en.20.400.jpg",
+   "nameEn": "Shokolit (Shoco Powder)",
+   "gpPrice": 15.9,
+   "spPrice": 29.9,
+   "dev": 88.1
   }
  ]
 }
