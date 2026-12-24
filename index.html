@@ -139,7 +139,7 @@
 
 <script src="puzzle.js"></script>
 <script>
-const PTS = [100, 80, 60, 45, 30, 20], MAX = PTS.length, TOL = 0.05, MAXD = 2, $ = id => document.getElementById(id);
+const PTS = [100, 80, 60, 45, 30, 20], MAX = PTS.length, TOL = 0.05, MIND = 1, MAXD = 2, $ = id => document.getElementById(id);
 const fmt = n => n.toFixed(2);
 const load = (k, d) => JSON.parse(localStorage.getItem(k) || "null") ?? d;
 const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
@@ -149,7 +149,7 @@ const L = {
   he: {
     dir: "rtl", btn: "EN", title: "פרייסדל – נחשו את המחיר", logo: "פריי<span>סדל</span>", tag: "כמה זה עולה בסופר-פארם?",
     gpw: "כיכר רבין ת״א", spw: "אבן גבירול", sp: "סופר-פארם", gp: "גוד פארם", go: "נחש",
-    how: m => `${m} ניחושים · בטווח של 5% או ₪2 מהמחיר – ניצחון`, credit: "תמונות: Open Food Facts (CC-BY-SA)", zoom: "הגדלת תמונה",
+    how: m => `${m} ניחושים · בטווח של 5% מהמחיר (לפחות ₪1, לכל היותר ₪2) – ניצחון`, credit: "תמונות: Open Food Facts (CC-BY-SA)", zoom: "הגדלת תמונה",
     num: (n, d, i, c) => `חידה #${n} · ${d}` + (i ? ` · מוצר ${i}/${c}` : ""),
     chartTitle: "איפה המוצר הזה ביחס לכל השאר?",
     chartCap: (p, t) => `ב-${p}% מתוך ${t} מוצרים משותפים סופר-פארם יקר יותר · % הפרש מגוד פארם`,
@@ -164,7 +164,7 @@ const L = {
   en: {
     dir: "ltr", btn: "עב", title: "Pricedle – Guess the price", logo: "Price<span>dle</span>", tag: "How much is it at Super-Pharm?",
     gpw: "Rabin Sq., Tel Aviv", spw: "Ibn Gabirol", sp: "Super-Pharm", gp: "Good Pharm", go: "Guess",
-    how: m => `${m} guesses · within 5% or ₪2 of the price wins`, credit: "Images: Open Food Facts (CC-BY-SA)", zoom: "Zoom image",
+    how: m => `${m} guesses · within 5% of the price (min ₪1, max ₪2) wins`, credit: "Images: Open Food Facts (CC-BY-SA)", zoom: "Zoom image",
     num: (n, d, i, c) => `Puzzle #${n} · ${d}` + (i ? ` · Product ${i}/${c}` : ""),
     chartTitle: "Where does this product sit among the rest?",
     chartCap: (p, t) => `Super-Pharm is pricier on ${p}% of ${t} shared products · % difference vs Good Pharm`,
@@ -182,8 +182,11 @@ const T = () => L[lang];
 
 (P => {
   const R = P.rounds, key = r => "pd:" + P.date + r.barcode;
-  const cls = (r, g) => { const d = Math.abs(g - r.spPrice); return d <= Math.min(TOL * r.spPrice, MAXD) ? "win" : d / r.spPrice <= 0.15 ? "near" : "far"; };
-  const gs = r => load(key(r), []);
+  const cls = (r, g) => {  // win window: 5% of the price, but at least ₪1 and at most ₪2 (compared in agorot to dodge float noise)
+    const d = Math.round(Math.abs(g - r.spPrice) * 100), tol = Math.round(Math.min(MAXD, Math.max(MIND, TOL * r.spPrice)) * 100);
+    return d <= tol ? "win" : d / (r.spPrice * 100) <= 0.15 ? "near" : "far";
+  };
+  const gs = r => { const g = load(key(r), []), k = g.findIndex(v => cls(r, v) == "win"); return k < 0 ? g : g.slice(0, k + 1); };  // ignore guesses after the first win
   const won = r => gs(r).some(g => cls(r, g) == "win"), done = r => won(r) || gs(r).length >= MAX;
   const pts = r => won(r) ? PTS[gs(r).length - 1] : 0, total = () => R.reduce((a, r) => a + pts(r), 0);
   const sq = r => gs(r).map(g => ({ win: "🟩", near: "🟨", far: "🟥" })[cls(r, g)] + (cls(r, g) == "win" ? "" : g < r.spPrice ? "⬆️" : "⬇️")).join("");
