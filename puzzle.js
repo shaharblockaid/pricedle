@@ -1,6 +1,6 @@
 window.PUZZLE = {
- "date": "2026-12-23",
- "n": 15,
+ "date": "2026-12-24",
+ "n": 16,
  "dist": {
   "lo": -40,
   "step": 10,
@@ -8,48 +8,48 @@ window.PUZZLE = {
    2,
    2,
    6,
-   4,
-   177,
-   250,
-   250,
+   5,
+   175,
+   252,
+   253,
    110,
-   108,
-   62,
+   107,
+   60,
    43,
    16,
-   27,
+   28,
    12
   ],
-  "total": 1069,
-  "spPricier": 1008
+  "total": 1071,
+  "spPricier": 1009
  },
  "rounds": [
   {
-   "barcode": "8720181201332",
-   "name": "דאב - סבון מוצק גרגרים 90 גרם * 4 יח'",
-   "image": "https://images.openproductsfacts.org/images/products/872/018/120/1332/front_he.3.400.jpg",
-   "nameEn": "Dove - gentle exfoliating beauty cream bar for renewed skin",
-   "gpPrice": 10.9,
-   "spPrice": 19.9,
-   "dev": 82.6
+   "barcode": "7290000066264",
+   "name": "אוסם - חטיף דובונים 40 גרם",
+   "image": "https://images.openfoodfacts.org/images/products/729/000/006/6264/front_en.3.400.jpg",
+   "nameEn": "osem - dubonim",
+   "gpPrice": 5.9,
+   "spPrice": 7.9,
+   "dev": 33.9
   },
   {
-   "barcode": "8717163648667",
-   "name": "אקס - ג'ל רחצה אייס צ'יל 400 מ\"ל",
-   "image": "https://images.openbeautyfacts.org/images/products/871/716/364/8667/front_hu.16.400.jpg",
-   "nameEn": "Axe - Ice chill shower gel",
-   "gpPrice": 11.9,
+   "barcode": "3600524163082",
+   "name": "לוריאל - אלביב מרכך Dream Long לטיפול בקצוות מפוצלים 500 מ\"ל",
+   "image": "https://images.openbeautyfacts.org/images/products/360/052/416/3082/front_en.3.400.jpg",
+   "nameEn": "L'Oréal - Elvive Dream Long",
+   "gpPrice": 18.9,
    "spPrice": 19.9,
-   "dev": 67.2
+   "dev": 5.3
   },
   {
-   "barcode": "5997321770307",
-   "name": "ויט - רצועות שעווה לעור רגיש 12 יח'",
-   "image": "https://images.openproductsfacts.org/images/products/599/732/177/0307/front_ru.5.400.jpg",
-   "nameEn": "",
+   "barcode": "4005808890507",
+   "name": "ניוואה - סופט קרם לחות רב שימושי 200 מ\"ל",
+   "image": "https://images.openbeautyfacts.org/images/products/400/580/889/0507/front_en.19.400.jpg",
+   "nameEn": "Nivea - 4 &quot;005900&quot;087782",
    "gpPrice": 24.9,
-   "spPrice": 46.9,
-   "dev": 88.4
+   "spPrice": 36.9,
+   "dev": 48.2
   }
  ]
 };
