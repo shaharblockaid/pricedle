@@ -139,7 +139,7 @@
 
 <script src="puzzle.js"></script>
 <script>
-const PTS = [100, 80, 60, 45, 30, 20], MAX = PTS.length, TOL = 0.05, MIND = 1, MAXD = 2, $ = id => document.getElementById(id);
+const PTS = [100, 80, 60, 45, 30, 20], MAX = PTS.length, TOL = 0.05, MIND = 1.5, MAXD = 2, $ = id => document.getElementById(id);
 const fmt = n => n.toFixed(2);
 const load = (k, d) => JSON.parse(localStorage.getItem(k) || "null") ?? d;
 const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
@@ -149,7 +149,7 @@ const L = {
   he: {
     dir: "rtl", btn: "EN", title: "פרייסדל – נחשו את המחיר", logo: "פריי<span>סדל</span>", tag: "כמה זה עולה בסופר-פארם?",
     gpw: "כיכר רבין ת״א", spw: "אבן גבירול", sp: "סופר-פארם", gp: "גוד פארם", go: "נחש",
-    how: m => `${m} ניחושים · בטווח של 5% מהמחיר (לפחות ₪1, לכל היותר ₪2) – ניצחון`, credit: "תמונות: Open Food Facts (CC-BY-SA)", zoom: "הגדלת תמונה",
+    how: m => `${m} ניחושים · בטווח של 5% מהמחיר (לפחות ₪1.50, לכל היותר ₪2) – ניצחון`, credit: "תמונות: Open Food Facts (CC-BY-SA)", zoom: "הגדלת תמונה",
     num: (n, d, i, c) => `חידה #${n} · ${d}` + (i ? ` · מוצר ${i}/${c}` : ""),
     chartTitle: "איפה המוצר הזה ביחס לכל השאר?",
     chartCap: (p, t) => `ב-${p}% מתוך ${t} מוצרים משותפים סופר-פארם יקר יותר · % הפרש מגוד פארם`,
@@ -164,7 +164,7 @@ const L = {
   en: {
     dir: "ltr", btn: "עב", title: "Pricedle – Guess the price", logo: "Price<span>dle</span>", tag: "How much is it at Super-Pharm?",
     gpw: "Rabin Sq., Tel Aviv", spw: "Ibn Gabirol", sp: "Super-Pharm", gp: "Good Pharm", go: "Guess",
-    how: m => `${m} guesses · within 5% of the price (min ₪1, max ₪2) wins`, credit: "Images: Open Food Facts (CC-BY-SA)", zoom: "Zoom image",
+    how: m => `${m} guesses · within 5% of the price (min ₪1.50, max ₪2) wins`, credit: "Images: Open Food Facts (CC-BY-SA)", zoom: "Zoom image",
     num: (n, d, i, c) => `Puzzle #${n} · ${d}` + (i ? ` · Product ${i}/${c}` : ""),
     chartTitle: "Where does this product sit among the rest?",
     chartCap: (p, t) => `Super-Pharm is pricier on ${p}% of ${t} shared products · % difference vs Good Pharm`,
@@ -182,7 +182,7 @@ const T = () => L[lang];
 
 (P => {
   const R = P.rounds, key = r => "pd:" + P.date + r.barcode;
-  const cls = (r, g) => {  // win window: 5% of the price, but at least ₪1 and at most ₪2 (compared in agorot to dodge float noise)
+  const cls = (r, g) => {  // win window: 5% of the price, but at least ₪1.50 and at most ₪2 (compared in agorot to dodge float noise)
     const d = Math.round(Math.abs(g - r.spPrice) * 100), tol = Math.round(Math.min(MAXD, Math.max(MIND, TOL * r.spPrice)) * 100);
     return d <= tol ? "win" : d / (r.spPrice * 100) <= 0.15 ? "near" : "far";
   };
