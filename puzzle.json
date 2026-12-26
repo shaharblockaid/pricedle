@@ -1,55 +1,55 @@
 {
- "date": "2026-12-24",
- "n": 16,
+ "date": "2026-12-26",
+ "n": 18,
  "dist": {
   "lo": -40,
   "step": 10,
   "counts": [
    2,
    2,
-   6,
    5,
-   175,
-   252,
-   253,
-   110,
+   5,
+   173,
+   254,
+   254,
+   109,
    107,
-   60,
+   62,
    43,
    16,
-   28,
+   27,
    12
   ],
   "total": 1071,
-  "spPricier": 1009
+  "spPricier": 1011
  },
  "rounds": [
   {
-   "barcode": "7290000066264",
-   "name": "אוסם - חטיף דובונים 40 גרם",
-   "image": "https://images.openfoodfacts.org/images/products/729/000/006/6264/front_en.3.400.jpg",
-   "nameEn": "osem - dubonim",
-   "gpPrice": 5.9,
-   "spPrice": 7.9,
-   "dev": 33.9
+   "barcode": "4005808890576",
+   "name": "ניוואה - סופט קרם רב שימושי שפופרת 75 מ\"ל",
+   "image": "https://images.openbeautyfacts.org/images/products/400/580/889/0576/front_en.42.400.jpg",
+   "nameEn": "NIVEA - Soft Moisturising Cream",
+   "gpPrice": 11.9,
+   "spPrice": 22.9,
+   "dev": 92.4
   },
   {
-   "barcode": "3600524163082",
-   "name": "לוריאל - אלביב מרכך Dream Long לטיפול בקצוות מפוצלים 500 מ\"ל",
-   "image": "https://images.openbeautyfacts.org/images/products/360/052/416/3082/front_en.3.400.jpg",
-   "nameEn": "L'Oréal - Elvive Dream Long",
-   "gpPrice": 18.9,
-   "spPrice": 19.9,
-   "dev": 5.3
+   "barcode": "3600541022096",
+   "name": "גרנייה - קרם גוף חמאת שיאה 400 מ\"ל",
+   "image": "https://images.openbeautyfacts.org/images/products/360/054/102/2096/front_en.11.400.jpg",
+   "nameEn": "Garner body",
+   "gpPrice": 14.9,
+   "spPrice": 15.9,
+   "dev": 6.7
   },
   {
-   "barcode": "4005808890507",
-   "name": "ניוואה - סופט קרם לחות רב שימושי 200 מ\"ל",
-   "image": "https://images.openbeautyfacts.org/images/products/400/580/889/0507/front_en.19.400.jpg",
-   "nameEn": "Nivea - 4 &quot;005900&quot;087782",
-   "gpPrice": 24.9,
-   "spPrice": 36.9,
-   "dev": 48.2
+   "barcode": "7290116533841",
+   "name": "דאב - מן דאודורנט ספריי קלין קומפורט 150 מ\"ל",
+   "image": "https://images.openbeautyfacts.org/images/products/729/011/653/3841/front_en.3.400.jpg",
+   "nameEn": "Dove - Men+Care Advanced Clean Comfort 72H Anti-Perspirant",
+   "gpPrice": 17.9,
+   "spPrice": 22.9,
+   "dev": 27.9
   }
  ]
 }
